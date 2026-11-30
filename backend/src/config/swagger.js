@@ -1,4 +1,5 @@
-const swaggerjsdoc = require("swagger-jsdoc");
+import swaggerjsdoc from "swagger-jsdoc";
+
 const options = {
   definition: {
     openapi: "3.0.0",
@@ -9,11 +10,12 @@ const options = {
     },
     servers: [
       {
-        url: `${import.meta.env.VITE_API_URL || "http://localhost:5000"}`,
+        url: process.env.API_URL || "http://localhost:5000",
         description: "Test the API",
       },
     ],
-     // JWT Authentication Configuration
+
+    // JWT Authentication Configuration
     components: {
       securitySchemes: {
         bearerAuth: {
@@ -24,7 +26,10 @@ const options = {
       },
     },
   },
+
   apis: ["./src/route/*.js"],
 };
+
 const swaggerSpec = swaggerjsdoc(options);
-module.exports = swaggerSpec;
+
+export default swaggerSpec;
