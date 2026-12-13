@@ -53,7 +53,7 @@ const register = async (req, res) => {
 const login = async (req, res) => {
   try {
     const { Email, Password } = req.body;
-
+    // console.log("login body :" , req.body); 
     if (!Email || !Password) {
       return res.status(400).json({
         message: "All fields are required!",
@@ -63,7 +63,7 @@ const login = async (req, res) => {
     const isUserExists = await prisma.user.findUnique({
       where: { Email },
     });
-
+    // console.log(isUserExists)
     if (!isUserExists) {
       return res.status(400).json({
         message: "User not exist, please register first!",
@@ -74,7 +74,7 @@ const login = async (req, res) => {
       Password,
       isUserExists.Password
     );
-
+// console.log(isPasswordMatch)
     if (!isPasswordMatch) {
       return res.status(401).json({
         message: "Email Address or Password incorrect!",
