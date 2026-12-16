@@ -1,5 +1,7 @@
 const express = require("express");
 const app = express();
+const cors = require("cors");
+
 const authRoute = require("./route/authRoute");
 const userRoute = require("./route/userRoutes");
 const chatRoutes = require("./route/chatRoutes.js");
@@ -7,7 +9,6 @@ const path = require("path");
 const swaggerUi = require("swagger-ui-express")
 const swaggerSpec = require("./config/swagger.js");
 const notificationRoutes = require("./route/notificationRoutes.js");
-const cors = require("cors");
 
 const corsOptions = {
   origin: "*",
