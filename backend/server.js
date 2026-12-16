@@ -9,8 +9,8 @@ const redisClient = require("./src/config/redis.js")
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "",
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   },
 });
 
