@@ -13,7 +13,6 @@ const corsOptions = {
   origin: "*",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Authorization", "Content-Type"],
-  credentials: true,
 };
 
 app.use(cors(corsOptions));
